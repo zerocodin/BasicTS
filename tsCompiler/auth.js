@@ -1,2 +1,2 @@
 "use strict";
-console.log('auth file is called');
+console.log('This is from auth file');
