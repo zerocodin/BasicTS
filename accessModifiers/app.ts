@@ -1,22 +1,12 @@
 class Employee {
-	public empName: string;
-	private salary: number;
-	baseLocation: string;
-	isEligible: boolean;
-	private hikePercent: number;
-
 	constructor(
-		name: string,
-		sal: number,
-		loc: string,
-		isEligible: boolean,
-		hikePercent: number,
+		public empName: string,
+		private salary: number,
+		public location: string,
+		public isEligible: boolean,
+		private hikePercent: number,
+        public readonly empId:number
 	) {
-		this.empName = name;
-		this.salary = sal;
-		this.baseLocation = loc;
-		this.isEligible = isEligible;
-		this.hikePercent = hikePercent;
 	}
 
 	getSalary() {
@@ -31,9 +21,12 @@ class Employee {
 	}
 }
 
-const employee = new Employee("ayaan", 20000, "Dinajpur", true, 20);
+const employee = new Employee("ayaan", 20000, "Dinajpur", true, 20, 101);
 
 console.log(employee);
 
 // employee.salary = 40000 // not access anymore
 console.log(employee.getSalary());
+
+// employee.empId = 102
+console.log(employee.empId);
