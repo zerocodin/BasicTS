@@ -20,6 +20,7 @@ var Person = /** @class */ (function () {
         this.gender = gender;
     }
     Person.prototype.calculateAge = function () {
+        console.log('Calcuate is called in parent class');
         return new Date().getFullYear() - new Date(this.dob).getFullYear();
     };
     return Person;
@@ -35,8 +36,12 @@ var Employee = /** @class */ (function (_super) {
     Employee.prototype.getSalary = function () {
         return this.salary + this.bonus;
     };
+    Employee.prototype.calculateAge = function () {
+        return 2026 - new Date(this.dob).getFullYear();
+    };
     return Employee;
 }(Person));
 var emp = new Employee('ayaan', '12-09-2000', 'male', 10000, 2000);
 console.log(emp);
 console.log(emp.getSalary());
+console.log(emp.calculateAge());
