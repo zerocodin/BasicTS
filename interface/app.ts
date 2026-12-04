@@ -24,7 +24,11 @@ user1 = {
 }
 */
 
-class Admin implements User{
+interface Roles{
+    getRole():string
+}
+
+class Admin implements User, Roles{
     age:number = 25
     company: string = 'Google';
 
@@ -38,6 +42,10 @@ class Admin implements User{
 
     getFullName(): string {
         return this.firstname + " " + this.lastname
+    }
+
+    getRole(): string {
+        return 'admin'
     }
 }
 
