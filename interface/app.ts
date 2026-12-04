@@ -1,6 +1,8 @@
 interface User {
 	firstname: string;
 	lastname: string;
+    readonly company:string
+    location?:string
 
 	greetUser(): void;
 	getFullName(): string;
@@ -23,8 +25,9 @@ user1 = {
 */
 
 class Admin implements User{
-    age:number = 30
-    
+    age:number = 25
+    company: string = 'Google';
+
 	constructor(
 		public firstname: string,
 		public lastname: string,
@@ -39,10 +42,16 @@ class Admin implements User{
 }
 
 class Member implements User{
+    company: string = 'Google';
+    location?: string | undefined = 'Bogura';
+
 	constructor(
 		public firstname: string,
 		public lastname: string,
-	) {}
+        loc?:string 
+	) {
+        this.location = loc
+    }
 	greetUser() {
 		console.log("Hello member:", this.getFullName());
 	}
@@ -55,7 +64,11 @@ function displayGreetMessage(user:User){
     user.greetUser()
 }
 
-const admin = new Admin('Ayaan', 'Islam')
+let admin:User;
+
+admin = new Admin('Ayaan', 'Islam')
+// admin.company = 'Honor' // read only property
+
 const member = new Member('Adyan', 'Wafi')
 
 displayGreetMessage(admin)
