@@ -1,4 +1,8 @@
-interface User {
+interface Roles{
+    getRole():string
+}
+
+interface User extends Roles{
 	firstname: string;
 	lastname: string;
     readonly company:string
@@ -24,11 +28,7 @@ user1 = {
 }
 */
 
-interface Roles{
-    getRole():string
-}
-
-class Admin implements User, Roles{
+class Admin implements User{
     age:number = 25
     company: string = 'Google';
 
@@ -66,6 +66,10 @@ class Member implements User{
     getFullName(): string {
         return this.firstname + " " + this.lastname
     }
+
+    getRole(): string {
+        return 'member'
+    }
 }
 
 function displayGreetMessage(user:User){
@@ -76,8 +80,11 @@ let admin:User;
 
 admin = new Admin('Ayaan', 'Islam')
 // admin.company = 'Honor' // read only property
+admin.getRole()
 
 const member = new Member('Adyan', 'Wafi')
 
 displayGreetMessage(admin)
 displayGreetMessage(member)
+
+console.log(member.getRole());

@@ -1,3 +1,18 @@
+/*
+let user1:User
+user1 = {
+    firstname:'ayaan',
+    lastname:'islam',
+
+    greetUser() {
+        console.log("hello user.");
+    },
+
+    getFullName() {
+        return this.firstname + " " + this.lastname
+    },
+}
+*/
 var Admin = /** @class */ (function () {
     function Admin(firstname, lastname) {
         this.firstname = firstname;
@@ -30,6 +45,9 @@ var Member = /** @class */ (function () {
     Member.prototype.getFullName = function () {
         return this.firstname + " " + this.lastname;
     };
+    Member.prototype.getRole = function () {
+        return 'member';
+    };
     return Member;
 }());
 function displayGreetMessage(user) {
@@ -38,6 +56,8 @@ function displayGreetMessage(user) {
 var admin;
 admin = new Admin('Ayaan', 'Islam');
 // admin.company = 'Honor' // read only property
+admin.getRole();
 var member = new Member('Adyan', 'Wafi');
 displayGreetMessage(admin);
 displayGreetMessage(member);
+console.log(member.getRole());
