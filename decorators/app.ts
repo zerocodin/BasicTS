@@ -1,9 +1,14 @@
-function Logger(target:Function){
+function LoggerDecorator(logMsg:string){
+    function Logger(target:Function){
     console.log('Logging...');
-    console.log(target);
+    console.log(logMsg);
+    }
+return Logger
 }
 
-@Logger
+
+
+@LoggerDecorator('This is custom Logger...')
 
 class User{
     name:string = 'ayaan'

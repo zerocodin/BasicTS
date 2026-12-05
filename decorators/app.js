@@ -36,12 +36,15 @@ var __setFunctionName = (this && this.__setFunctionName) || function (f, name, p
     if (typeof name === "symbol") name = name.description ? "[".concat(name.description, "]") : "";
     return Object.defineProperty(f, "name", { configurable: true, value: prefix ? "".concat(prefix, " ", name) : name });
 };
-function Logger(target) {
-    console.log('Logging...');
-    console.log(target);
+function LoggerDecorator(logMsg) {
+    function Logger(target) {
+        console.log('Logging...');
+        console.log(logMsg);
+    }
+    return Logger;
 }
 var User = function () {
-    var _classDecorators = [Logger];
+    var _classDecorators = [LoggerDecorator('This is custom Logger...')];
     var _classDescriptor;
     var _classExtraInitializers = [];
     var _classThis;
