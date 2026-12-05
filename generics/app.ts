@@ -23,7 +23,7 @@ const p:Promise<number> = new Promise((resolve, reject)=>{
 })
     */
 
-function expand<T, U>(obj1:T, obj2:U){
+function expand<T extends object, U>(obj1:T, obj2:U){
     return Object.assign(obj1,obj2)
 }
 

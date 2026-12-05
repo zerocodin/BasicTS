@@ -19,3 +19,8 @@ const p:Promise<number> = new Promise((resolve, reject)=>{
     },1000)
 })
     */
+function expand(obj1, obj2) {
+    return Object.assign(obj1, obj2);
+}
+var combined = expand({ name: 'ayaan', age: 24 }, { name: 'wafi', gender: 'male' });
+console.log(combined.name);
