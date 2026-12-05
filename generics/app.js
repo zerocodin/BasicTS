@@ -1,11 +1,21 @@
 function swap(arr, index1, index2) {
-    return [];
+    var _a;
+    if (index1 < 0 ||
+        index1 >= arr.length ||
+        index2 < 0 ||
+        index2 >= arr.length) {
+        throw new Error("invalid index");
+    }
+    _a = [arr[index2], arr[index1]], arr[index1] = _a[0], arr[index2] = _a[1];
+    return arr;
 }
-swap([1, 2, 3], 0, 3);
-swap(['hello', 'hi', 'how are you'], 1, 2);
+console.log(swap([1, 2, 3], 0, 3));
+swap(["hello", "hi", "how are you"], 1, 2);
 // const num:Array<Number>=[1,4,2]
-var p = new Promise(function (resolve, reject) {
-    setTimeout(function () {
-        resolve(100);
-    }, 1000);
-});
+/*
+const p:Promise<number> = new Promise((resolve, reject)=>{
+    setTimeout(()=>{
+        resolve(100)
+    },1000)
+})
+    */
