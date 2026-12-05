@@ -6,7 +6,9 @@ function LoggerDecorator(logMsg:string){
 return Logger
 }
 
-
+function Template(template:string, elementId:string){
+    
+}
 
 @LoggerDecorator('This is custom Logger...')
 
